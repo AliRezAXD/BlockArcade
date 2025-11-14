@@ -1,0 +1,43 @@
+# Dependencies
+node_modules
+
+# Build outputs
+dist
+build
+*.tsbuildinfo
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+.env.production
+
+# OS files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# IDE
+.vscode
+.idea
+*.log
+
+# Replit
+.local
+.replit
+
+# Server
+server/public
+
+# Temporary files
+vite.config.ts.*
+*.tar.gz
+.cache
+.temp
+
+# Database
+*.db
+*.sqlite
+*.sqlite3

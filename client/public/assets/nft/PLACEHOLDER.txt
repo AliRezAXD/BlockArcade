@@ -1,0 +1,9 @@
+NFT IMAGE ASSETS - TO BE ADDED
+
+The Banana Soul NFT metadata system is fully implemented and Metaplex-compatible.
+Image assets need to be created/uploaded for production deployment.
+
+See README.md in this directory for image specifications.
+
+For hackathon demo purposes, the metadata structure is complete and can be tested
+with hosted images or data URIs once artwork is available.

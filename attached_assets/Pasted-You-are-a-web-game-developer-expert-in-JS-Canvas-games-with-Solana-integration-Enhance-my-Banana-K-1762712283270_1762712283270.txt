@@ -1,0 +1,45 @@
+You are a web game developer expert in JS Canvas games with Solana integration. Enhance my "Banana Knife Dodge" endless runner game on Replit (vanilla HTML/CSS/JS only) by adding an attractive Achievements/Badges system. Display a UI bar at the top of the page (above the canvas) showing unlocked badges with fun animations. Integrate minting to CARV SVM Testnet when a badge is earned (e.g., high score milestones).
+
+Current structure:
+- index.html: <canvas id="gameCanvas" width="800" height="400"></canvas>, <div id="score">Score: 0</div>, <button id="connectWallet">Connect</button>.
+- style.css: Basic styles for canvas and elements.
+- script.js: Game loop with banana draw, knife obstacles, jump (space), collision, basic connect with web3.js (RPC: https://testnet.carv.io/rpc).
+
+New Features (Achievements System):
+1. **Badges Definition**: Array of 5 badges with thresholds:
+   - "First Dodge" (score > 100): Icon: small banana emoji 🐒.
+   - "Knife Dodger" (score > 500): Icon: shield 🛡️.
+   - "Peel Master" (score > 1000): Icon: crown 👑.
+   - "Banana Legend" (total score > 5000 across runs): Icon: trophy 🏆.
+   - "SVM Survivor" (mint 3+ badges): Icon: chain link ⛓️ (CARV-themed).
+   Track unlocked badges per wallet in localStorage (key: 'badges_${publicKey}'), and total score.
+
+2. **UI for Achievements**:
+   - Add a fixed bar above canvas: <div id="achievementsBar" style="position:absolute; top:0; left:0; width:100%; height:60px; background:#FFD700; display:flex; justify-content:center; align-items:center; gap:10px; font-family:Arial; z-index:10;">.
+   - Inside bar: Dynamic icons (use Unicode emojis or simple Canvas draw) for each badge, gray if locked, gold/glow if unlocked.
+   - Animation on unlock: When threshold hit (in update loop), play CSS animation (scale + glow) on icon, show toast popup "Achievement Unlocked: [name]! Mint to CARV?" with yes/no buttons.
+   - Toast: Modal-like div (yellow bg, fade-in/out) at top-center, auto-hide after 3s.
+   - Mobile-friendly: Responsive, touch to view details.
+
+3. **Logic**:
+   - In game loop (update()), check score against thresholds. If new unlock and wallet connected, trigger mint.
+   - Save unlocked to localStorage after connect (fetch from on-chain if possible via getAccountInfo).
+   - After game over: Check total score for cumulative badges.
+
+4. **Mint Integration (CARV SVM)**:
+   - Use @solana/web3.js (CDN already) + @metaplex-foundation/umi (add CDN: https://unpkg.com/@metaplex-foundation/umi-bundle-defaults@0.9.2/index.js).
+   - On "Mint" click: Create NFT badge with metadata {name: badge.name, uri: "https://gateway.pinata.cloud/ipfs/[mock-image-hash]"} – use generateSigner for mint keypair.
+   - Send tx: createNft(umi, {mint, name, uri, sellerFeeBasisPoints: 0}).sendAndConfirm(umi). Log signature in alert.
+   - Only if connected (from previous wallet logic). Error handling: "Mint failed – check testnet SOL".
+
+5. **CSS Animations**:
+   - Add to style.css: .unlock-glow { animation: glow 1s ease-in-out; box-shadow: 0 0 20px gold; transform: scale(1.5); } @keyframes glow { 0% { opacity:0; } 100% { opacity:1; } } .toast { position:fixed; top:70px; left:50%; transform:translateX(-50%); background:#FFD700; padding:10px; border-radius:10px; z-index:100; animation: slideDown 0.5s; } @keyframes slideDown { from { top:0; opacity:0; } to { top:70px; opacity:1; } }
+
+Output:
+1. Updated index.html: Add <div id="achievementsBar"></div> and <div id="toast" class="toast" style="display:none;"></div>.
+2. Full updated script.js: Add badges array, checkUnlock function in update(), renderBar(), showToast(name), mintBadge(badge) with UMI setup.
+3. Updated style.css: Add bar/toast/glow styles.
+4. Testing: "Run Replit, play to 500+ score, connect wallet – expect Knife Dodger unlock, animation, mint prompt. Describe flow."
+5. Hackathon tip: "This adds UX shine + SVM mints – boosts 15% UX + 20% integration scores!"
+
+Generate complete, bug-free code now! Make it fun and banana-themed.

@@ -1,0 +1,38 @@
+You are an expert full-stack developer specializing in web games with blockchain integration. Build a complete, deployable web-based endless runner game called "Banana Knife Dodge" for the CARV Community Hackathon on Replit using only HTML, CSS, and JavaScript (no external frameworks except Solana web3.js for integration). The game should be like Google's T-Rex Runner: side-scrolling, infinite, jump over obstacles with spacebar, increasing speed. But customize it as follows:
+
+- **Character**: A cute banana with 2 legs (draw it using Canvas shapes or simple paths: yellow curved body ~40x80px, black legs as rectangles, green leaf on top). Animate a simple run cycle (2 frames: legs alternate).
+- **Obstacles**: Flying knives (draw as silver blade ~20x60px with brown handle). Spawn randomly every 1-2 seconds, ground-level.
+- **Background**: Simple sky blue, scrolling green ground with grass texture (procedural or repeating pattern).
+- **Game Mechanics**:
+  - Score increases over time (display top-left).
+  - Jump: Spacebar, gravity-based (up 150px max, fall back).
+  - Collision detection: If banana hits knife, game over with alert showing final score.
+  - Restart: Click canvas to replay.
+  - Mobile-friendly: Touch jump on tap.
+  - Sounds: Optional simple beeps for jump/collision (use Web Audio API).
+- **UI/UX**: Clean, fun design. Add high score localStorage save. Button for "Connect Wallet" (top-right) to integrate with CARV SVM Testnet.
+- **Blockchain Integration (Critical for Hackathon - must use CARV SVM Testnet)**:
+  - Use @solana/web3.js (include via CDN: https://unpkg.com/@solana/web3.js@latest/lib/index.iife.min.js).
+  - On connect (Phantom wallet), save high score as a simple on-chain transaction or mint a basic "Banana Soul" NFT (use CARV Testnet RPC: https://testnet.carv.io/rpc).
+  - After game over, prompt to "Mint High Score" – create a transaction to a dummy program (use a placeholder program ID like CARV's example from docs: https://docs.carv.io/svm-ai-agentic-chain/quick-start). Log success in console.
+  - If possible, fetch and display community high scores from on-chain (mock if needed for demo).
+- **Hackathon Optimization** (to win votes: Innovation 25%, Functionality 25%, Integration 20%, UX 15%, Community 15%):
+  - Innovation: Add CARV-themed twist – collect "CARV coins" (yellow dots) for bonus score, mintable as NFTs.
+  - Community Value: Share button to post score to X (Twitter) with #CARVHackathon.
+  - Make it viral: Funny death screen "Don't let the knives peel you!" with restart.
+  - Ensure working prototype: Full game loop with requestAnimationFrame for 60fps.
+  - Demo-ready: Include a 30s auto-play mode for video recording.
+
+Structure the project for Replit:
+- index.html: Full page with canvas (800x400), score div, connect button.
+- style.css: Responsive styles, dark/light theme compatible.
+- script.js: All game logic, drawing functions, event listeners, web3 integration.
+- No other files needed. Include comments for submission summary: "Endless runner on CARV SVM – on-chain high scores for community leaderboards!"
+
+Output:
+1. Complete code for each file (HTML, CSS, JS) in separate code blocks.
+2. Step-by-step Replit setup: How to create Repl, paste code, install nothing (CDN only), run, and deploy public link.
+3. Testing checklist: Jump works? Collision? Wallet connect? On-chain log?
+4. Submission tips: GitHub export, 1-min video script showing integration.
+
+Make it fun, polished, and hackathon-winning. Generate now!
